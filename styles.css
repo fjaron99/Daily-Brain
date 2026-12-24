@@ -277,3 +277,7 @@ h2 {
   text-decoration: none;
   font-weight: 700;
 }
+
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+@media(max-width:420px){body{padding:10px}.key{padding:10px 3px;min-width:23px}.kb-row{gap:3px}.tabs{gap:3px}.tab-btn{padding:9px 2px}}

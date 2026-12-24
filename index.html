@@ -1,67 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daily Brain Lab — Free Daily Word, 2048, Mini Sudoku & Memory</title>
-  <meta name="description" content="Play today's seeded Daily Word Guess, 2048, 6x6 Mini Sudoku, and Number Memory test. Keep your daily streak alive!">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play free daily word puzzles, 2048, mini Sudoku and number memory games.">
+  <title>Daily Brain Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./ads.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">🧠 DAILY BRAIN LAB</div>
-    <div class="streak-pill" id="streak-display">🔥 0-Day Streak</div>
-  </header>
-
-  <nav class="tabs">
-    <button class="tab-btn active" onclick="switchTab('word', this)">Daily Word</button>
-    <button class="tab-btn" onclick="switchTab('g2048', this)">2048</button>
-    <button class="tab-btn" onclick="switchTab('sudoku', this)">6x6 Sudoku</button>
-    <button class="tab-btn" onclick="switchTab('memory', this)">Memory</button>
+  <header class="topbar"><h1 class="brand">Daily Brain Lab</h1><span class="streak-pill" id="streak-display">0-day streak</span></header>
+  <nav class="tabs" aria-label="Games">
+    <button class="tab-btn active" data-tab="word" aria-pressed="true">Daily Word</button>
+    <button class="tab-btn" data-tab="g2048" aria-pressed="false">2048</button>
+    <button class="tab-btn" data-tab="sudoku" aria-pressed="false">Sudoku</button>
+    <button class="tab-btn" data-tab="memory" aria-pressed="false">Memory</button>
   </nav>
-
-  <!-- 1. DAILY WORD -->
-  <section id="word" class="panel active">
-    <h2 id="word-title">Daily Word #1</h2>
-    <div class="sub">Guess today's 5-letter word in 6 tries</div>
-    <div class="word-grid" id="word-grid"></div>
-    <div id="word-msg" style="min-height:22px;font-weight:700;color:#38bdf8;margin-bottom:8px;"></div>
-    <div id="keyboard"></div>
-    <button class="btn" id="share-word-btn" style="display:none;" onclick="shareWordResult()">📋 Share Today's Result</button>
-  </section>
-
-  <!-- 2. 2048 -->
-  <section id="g2048" class="panel">
-    <h2>2048 Block Merge</h2>
-    <div class="sub">Swipe or use Arrow Keys • Score: <strong id="score-2048" style="color:#38bdf8;">0</strong> | Best: <strong id="best-2048" style="color:#22c55e;">0</strong></div>
-    <div class="board-2048" id="board-2048"></div>
-    <button class="btn btn-secondary" onclick="init2048()">New 2048 Game</button>
-  </section>
-
-  <!-- 3. MINI SUDOKU -->
-  <section id="sudoku" class="panel">
-    <h2>Daily 6x6 Mini Sudoku</h2>
-    <div class="sub">Fill rows, columns & 2x3 boxes with numbers 1–6</div>
-    <div class="sudoku-grid" id="sudoku-grid"></div>
-    <div id="sudoku-msg" style="min-height:22px;font-weight:700;color:#22c55e;margin-top:8px;"></div>
-    <button class="btn" onclick="checkSudoku()">Check Solution</button>
-  </section>
-
-  <!-- 4. NUMBER MEMORY -->
-  <section id="memory" class="panel">
-    <h2>Number Memory Ladder</h2>
-    <div class="sub">Level <strong id="mem-level" style="color:#38bdf8;">1</strong> • Best Level: <strong id="mem-best" style="color:#22c55e;">1</strong></div>
-    <div class="mem-box">
-      <div class="mem-num" id="mem-display">Ready?</div>
-      <input type="number" id="mem-input" class="mem-input" placeholder="Type number..." style="display:none;" onkeydown="if(event.key==='Enter') submitMemory()">
-      <button class="btn" id="mem-btn" onclick="startMemoryRound()">Start Level 1</button>
-    </div>
-  </section>
-
-  <footer class="footer-links">
-    Also try: <a href="https://github.io">⚡ Gamer Lab (12 Reflex & Aim Benchmarks)</a>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
+  <main>
+    <section id="word" class="panel active">
+      <h2 id="word-title">Daily Word</h2>
+      <p class="sub">Guess the five-letter word in six tries. A new word appears at midnight UTC.</p>
+      <div class="word-grid" id="word-grid" aria-label="Guess grid"></div>
+      <p id="word-msg" role="status"></p><div id="keyboard"></div>
+      <button class="btn" id="share-word" hidden>Copy result</button>
+    </section>
+    <section id="g2048" class="panel">
+      <h2>2048</h2><p class="sub">Use arrow keys or swipe to merge matching tiles.</p>
+      <p>Score <strong id="score-2048">0</strong> · Best <strong id="best-2048">0</strong></p>
+      <div class="board-2048" id="board-2048" aria-label="2048 board"></div>
+      <p id="game2048-msg" role="status"></p><button class="btn" id="new-2048">New game</button>
+    </section>
+    <section id="sudoku" class="panel">
+      <h2>Daily Mini Sudoku</h2><p class="sub">Complete each row, column and 2×3 box with 1–6.</p>
+      <div class="sudoku-grid" id="sudoku-grid"></div><p id="sudoku-msg" role="status"></p>
+      <button class="btn" id="check-sudoku">Check solution</button>
+    </section>
+    <section id="memory" class="panel">
+      <h2>Number Memory</h2><p class="sub">Remember the digits shown, then type them in order.</p>
+      <p>Level <strong id="mem-level">1</strong> · Best <strong id="mem-best">1</strong></p>
+      <div class="mem-box"><div class="mem-num" id="mem-display" role="status">Ready?</div>
+        <form id="memory-form" hidden><label for="mem-input">Your digits</label>
+          <input id="mem-input" class="mem-input" inputmode="numeric" autocomplete="off" pattern="[0-9]+" required>
+          <button class="btn">Submit</button>
+        </form>
+        <button class="btn" id="mem-start">Start level 1</button>
+      </div>
+    </section>
+  </main>
+  <section data-ad-placement hidden aria-label="Advertisement"></section>
+  <script src="./ads-config.js"></script><script src="./ads.js"></script>
+  <script type="module" src="./script.js"></script>
+</body></html>
