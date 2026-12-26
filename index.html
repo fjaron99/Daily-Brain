@@ -3,40 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
   <meta name="description" content="Play free daily word puzzles, 2048, mini Sudoku and number memory games.">
   <title>Daily Brain Lab</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./ads.css">
 </head>
 <body>
-  <header class="topbar"><h1 class="brand">Daily Brain Lab</h1><span class="streak-pill" id="streak-display">0-day streak</span></header>
-  <nav class="tabs" aria-label="Games">
-    <button class="tab-btn active" data-tab="word" aria-pressed="true">Daily Word</button>
-    <button class="tab-btn" data-tab="g2048" aria-pressed="false">2048</button>
-    <button class="tab-btn" data-tab="sudoku" aria-pressed="false">Sudoku</button>
-    <button class="tab-btn" data-tab="memory" aria-pressed="false">Memory</button>
-  </nav>
-  <main>
-    <section id="word" class="panel active">
+  <a class="skip-link" href="#main">Skip to games</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./" aria-label="Daily Brain Lab home"><span class="brand-mark" aria-hidden="true">DB</span> Daily Brain Lab</a>
+    <span class="header-note">A daily puzzle space</span>
+  </div></header>
+  <main id="main" class="app-shell">
+    <section class="dashboard" aria-labelledby="dashboard-title">
+      <div class="dashboard-copy">
+        <p class="eyebrow">YOUR DAILY DASHBOARD</p>
+        <h1 id="dashboard-title">A little brain training.</h1>
+        <p>Play four quick games, track your progress, and return for fresh daily puzzles.</p>
+      </div>
+      <div class="dashboard-stats">
+        <div class="stat-card"><span class="stat-label">Word streak</span><strong id="streak-display">0-day streak</strong></div>
+        <div class="stat-card"><span class="stat-label">Daily challenges</span><strong id="today-progress">0 of 2 solved</strong>
+          <progress id="daily-progress" value="0" max="2" aria-label="Daily challenges solved"></progress></div>
+      </div>
+    </section>
+    <div class="game-heading"><div><p class="eyebrow">PLAY</p><h2>Choose a game</h2></div>
+      <div class="date-note"><time id="daily-date"></time><span id="reset-countdown"></span></div></div>
+    <nav class="tabs" aria-label="Games">
+      <button type="button" class="tab-btn active" data-tab="word" aria-controls="word" aria-pressed="true">Daily Word</button>
+      <button type="button" class="tab-btn" data-tab="g2048" aria-controls="g2048" aria-pressed="false">2048</button>
+      <button type="button" class="tab-btn" data-tab="sudoku" aria-controls="sudoku" aria-pressed="false">Sudoku</button>
+      <button type="button" class="tab-btn" data-tab="memory" aria-controls="memory" aria-pressed="false">Memory</button>
+    </nav>
+    <div class="game-area">
+    <section id="word" class="panel active" aria-labelledby="word-title">
       <h2 id="word-title">Daily Word</h2>
-      <p class="sub">Guess the five-letter word in six tries. A new word appears at midnight UTC.</p>
-      <div class="word-grid" id="word-grid" aria-label="Guess grid"></div>
-      <p id="word-msg" role="status"></p><div id="keyboard"></div>
+      <p class="sub">Guess the five-letter word in six tries. Green is in place, yellow is in the word, and gray is absent.</p>
+      <div class="word-grid" id="word-grid" role="grid" aria-label="Guess grid"></div>
+      <p id="word-msg" class="game-message" role="status" aria-live="polite"></p><div id="keyboard" role="group" aria-label="Letter keyboard"></div>
       <button class="btn" id="share-word" hidden>Copy result</button>
+      <textarea id="share-output" class="share-output" aria-label="Result to copy" readonly hidden></textarea>
     </section>
-    <section id="g2048" class="panel">
-      <h2>2048</h2><p class="sub">Use arrow keys or swipe to merge matching tiles.</p>
+    <section id="g2048" class="panel" aria-labelledby="title-2048">
+      <h2 id="title-2048">2048</h2><p class="sub">Use the arrows, your keyboard, or swipe to merge matching tiles.</p>
       <p>Score <strong id="score-2048">0</strong> · Best <strong id="best-2048">0</strong></p>
-      <div class="board-2048" id="board-2048" aria-label="2048 board"></div>
-      <p id="game2048-msg" role="status"></p><button class="btn" id="new-2048">New game</button>
+      <div class="board-2048" id="board-2048" role="group" aria-label="2048 board"></div>
+      <div class="direction-controls" role="group" aria-label="Move tiles">
+        <button type="button" data-move="left" aria-label="Move left">←</button><button type="button" data-move="up" aria-label="Move up">↑</button>
+        <button type="button" data-move="down" aria-label="Move down">↓</button><button type="button" data-move="right" aria-label="Move right">→</button>
+      </div>
+      <p id="game2048-msg" class="game-message" role="status"></p>
+      <div class="action-row"><button class="btn" id="new-2048">New game</button><button class="btn btn-secondary" id="undo-2048" disabled>Undo move</button></div>
     </section>
-    <section id="sudoku" class="panel">
-      <h2>Daily Mini Sudoku</h2><p class="sub">Complete each row, column and 2×3 box with 1–6.</p>
-      <div class="sudoku-grid" id="sudoku-grid"></div><p id="sudoku-msg" role="status"></p>
-      <button class="btn" id="check-sudoku">Check solution</button>
+    <section id="sudoku" class="panel" aria-labelledby="title-sudoku">
+      <h2 id="title-sudoku">Daily Mini Sudoku</h2><p class="sub">Complete each row, column and 2×3 box with 1–6. Conflicting cells are highlighted.</p>
+      <div class="sudoku-grid" id="sudoku-grid" role="group" aria-label="Sudoku grid"></div><p id="sudoku-msg" class="game-message" role="status"></p>
+      <div class="action-row"><button class="btn" id="check-sudoku">Check solution</button><button class="btn btn-secondary" id="reset-sudoku">Reset entries</button></div>
     </section>
-    <section id="memory" class="panel">
-      <h2>Number Memory</h2><p class="sub">Remember the digits shown, then type them in order.</p>
+    <section id="memory" class="panel" aria-labelledby="title-memory">
+      <h2 id="title-memory">Number Memory</h2><p class="sub">Remember the digits shown, then type them in order. Each level adds a digit.</p>
       <p>Level <strong id="mem-level">1</strong> · Best <strong id="mem-best">1</strong></p>
       <div class="mem-box"><div class="mem-num" id="mem-display" role="status">Ready?</div>
         <form id="memory-form" hidden><label for="mem-input">Your digits</label>
@@ -46,6 +73,7 @@
         <button class="btn" id="mem-start">Start level 1</button>
       </div>
     </section>
+    </div>
   </main>
   <section class="project-promos" aria-label="Promotions for our other projects">
   <p class="pp-kicker">Project promotions</p>
@@ -63,10 +91,19 @@
       <span class="pp-mark pp-mark--portfolio" aria-hidden="true">GF</span>
       <span class="pp-copy"><span class="pp-tag">Portfolio</span><span class="pp-name">Game Feedback</span><span class="pp-text">Explore the Beacon Run practice game and sample feedback reports.</span></span>
     </a>
+    <a class="pp-card" href="https://fjaron99.github.io/Impulse/">
+      <span class="pp-mark pp-mark--impulse" aria-hidden="true">I</span>
+      <span class="pp-copy"><span class="pp-tag">Video chat</span><span class="pp-name">Impulse</span><span class="pp-text">Chat privately and play games together.</span></span>
+    </a>
+    <a class="pp-card" href="https://exion-public.onrender.com/">
+      <span class="pp-mark pp-mark--exion" aria-hidden="true">EX</span>
+      <span class="pp-copy"><span class="pp-tag">AI experiment</span><span class="pp-name">Exion</span><span class="pp-text">Explore the custom AI experiment.</span></span>
+    </a>
   </div>
   <p class="pp-note">Our own projects · Direct links</p>
 </section>
 <section data-ad-placement hidden aria-label="Advertisement"></section>
+  <footer class="site-footer">Progress is saved in this browser when storage is available. Daily puzzles reset at midnight UTC.</footer>
   <script src="./ads-config.js"></script><script src="./ads.js"></script>
   <script type="module" src="./script.js"></script>
 </body></html>
